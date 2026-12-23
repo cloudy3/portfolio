@@ -132,7 +132,14 @@ export default function RootLayout({
     // suppressHydrationWarning covers exactly one attribute: `data-theme`,
     // written onto <html> by the bootstrap below before React ever sees the
     // document. It is scoped to this element and does not extend to children.
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    // data-scroll-behavior tells Next to switch smooth scrolling off during
+    // route changes, so a new page opens at the top instead of gliding there.
+    <html
+      lang="en"
+      className="scroll-smooth"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         {/*
          * Applies the stored colour scheme before first paint. Must stay inline
