@@ -115,8 +115,11 @@
   /* ---- Layout ----
    * --container-content backs `max-w-content`.
    * --radius-control is the ONLY radius token. See the shape lock above.
+   * --aspect-phone frames phone screenshots. It is slightly narrower than the
+   * NEA captures (about 0.506) so object-cover trims their black side edges.
    */
   --container-content: 72rem;
+  --aspect-phone: 49 / 100;
   --radius-control: 0.375rem;
 }
 

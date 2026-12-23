@@ -67,6 +67,25 @@ describe("ProjectsSection", () => {
 });
 
 
+it("shows every phone screen on a portrait project, but one image otherwise", () => {
+  const images = ["/screen-1.jpg", "/screen-2.jpg", "/screen-3.jpg"];
+  const [landscape, portrait] = mockProjects;
+  const { container } = render(
+    <ProjectsSection
+      projects={[
+        { ...landscape, images },
+        { ...portrait, images, portraitImages: true },
+      ]}
+    />
+  );
+
+  const [first, second] = container.querySelectorAll("article");
+  expect(first.querySelectorAll("img")).toHaveLength(1);
+  expect(
+    [...second.querySelectorAll("img")].map((img) => img.getAttribute("src"))
+  ).toEqual(images);
+});
+
 it("leads selected work with Passaggio and its poster", () => {
   const { container } = render(<ProjectsSection />);
   const first = container.querySelector("article");

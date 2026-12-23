@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   sampleProjects,
   filterProjectsByCategory,
@@ -129,6 +131,18 @@ describe("Project Data Management", () => {
 
     it("returns undefined for unknown slug", () => {
       expect(getProjectBySlug("unknown-slug-xyz")).toBeUndefined();
+    });
+  });
+
+  describe("project images", () => {
+    const images = sampleProjects.flatMap((project) => project.images);
+
+    it.each(images)("%s exists in public/", (src) => {
+      expect(existsSync(join(process.cwd(), "public", src))).toBe(true);
+    });
+
+    it("uses no SVGs, which next/image serves without optimizing", () => {
+      expect(images.filter((src) => src.endsWith(".svg"))).toEqual([]);
     });
   });
 

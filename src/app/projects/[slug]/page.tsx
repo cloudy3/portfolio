@@ -3,7 +3,7 @@ import { preload } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatMonthStamp } from "@/lib/utils";
+import { cn, formatMonthStamp } from "@/lib/utils";
 import { Container } from "@/app/_components/ui/Container";
 import { Section } from "@/app/_components/ui/Section";
 import {
@@ -167,19 +167,24 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/*
              * Column count follows the image count. A fixed md:grid-cols-2 left
              * an empty cell beside every project that ships a single screenshot,
-             * which is most of them.
+             * which is most of them. Phone screens sit three to a row and keep
+             * their own proportions.
              */}
             <div
-              className={
-                project.images.length > 1
-                  ? "grid gap-6 md:grid-cols-2"
-                  : "grid gap-6"
-              }
+              className={cn(
+                "grid gap-6",
+                project.portraitImages
+                  ? "max-w-5xl sm:grid-cols-3"
+                  : project.images.length > 1 && "md:grid-cols-2"
+              )}
             >
               {project.images.map((src, i) => (
                 <div
                   key={src}
-                  className="relative aspect-video overflow-hidden border border-border-subtle bg-surface-elevated"
+                  className={cn(
+                    "relative overflow-hidden border border-border-subtle bg-surface-elevated",
+                    project.portraitImages ? "aspect-phone" : "aspect-video"
+                  )}
                 >
                   <Image
                     src={src}
@@ -187,9 +192,11 @@ export default async function ProjectDetailPage({ params }: Props) {
                     fill
                     className="object-cover"
                     sizes={
-                      project.images.length > 1
-                        ? "(max-width: 768px) 100vw, 50vw"
-                        : "100vw"
+                      project.portraitImages
+                        ? "(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 330px"
+                        : project.images.length > 1
+                          ? "(max-width: 768px) 100vw, 50vw"
+                          : "100vw"
                     }
                     priority={i === 0}
                   />

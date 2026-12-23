@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Project } from "@/types";
 import { cn, formatMonthStamp } from "@/lib/utils";
+import { ProjectCover } from "./ProjectCover";
 
 /**
  * Catalogue entry, used by the /projects index.
@@ -28,18 +28,11 @@ export function ProjectListCard({
   return (
     <article className={cn("group relative", className)}>
       <div className="relative aspect-[16/10] overflow-hidden border border-border-subtle bg-surface-subtle transition-colors group-hover:border-accent">
-        {(project.images[0] ?? project.video?.poster) ? (
-          <Image
-            src={(project.images[0] ?? project.video?.poster)!}
-            // Decorative: the linked title below names the project, so a
-            // screen reader would hear it twice.
-            alt=""
-            fill
-            loading={eager ? "eager" : "lazy"}
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        ) : null}
+        <ProjectCover
+          project={project}
+          loading={eager ? "eager" : "lazy"}
+          sizes="(max-width: 768px) 100vw, 50vw"
+        />
       </div>
 
       <div className="mt-[calc(var(--rhythm)*4)] flex items-baseline gap-4">

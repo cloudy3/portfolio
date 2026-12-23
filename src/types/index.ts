@@ -27,6 +27,8 @@ export interface Project {
   technologies: string[];
   category: "web" | "mobile" | "desktop" | "other";
   images: string[];
+  /** `images` are phone screens: show them whole, not cropped to landscape */
+  portraitImages?: boolean;
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;

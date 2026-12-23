@@ -180,7 +180,12 @@ export const sampleProjects: Project[] = [
       "PostgreSQL",
     ],
     category: "mobile",
-    images: ["/projects/nea-app-1.svg", "/projects/nea-app-2.svg"],
+    images: [
+      "/projects/nea-app-1.jpg",
+      "/projects/nea-app-2.jpg",
+      "/projects/nea-app-3.jpg",
+    ],
+    portraitImages: true,
     featured: true,
     completedAt: new Date("2021-12-15"),
   },

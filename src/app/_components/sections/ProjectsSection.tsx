@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Project } from "@/types";
 import {
@@ -7,6 +6,7 @@ import {
   sortProjectsByDate,
 } from "@/lib/projectData";
 import { cn, formatMonthStamp } from "@/lib/utils";
+import { ProjectCover } from "../projects/ProjectCover";
 import { Container } from "../ui/Container";
 import { Section } from "../ui/Section";
 import { SectionHeader } from "../ui/SectionHeader";
@@ -73,18 +73,7 @@ function Frame({
         ratio
       )}
     >
-      {(project.images[0] ?? project.video?.poster) ? (
-        <Image
-          src={(project.images[0] ?? project.video?.poster)!}
-          // Decorative: the linked title beside it already names the project,
-          // so a screen reader would hear it twice.
-          alt=""
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-        />
-      ) : null}
+      <ProjectCover project={project} sizes={sizes} priority={priority} />
     </div>
   );
 }
