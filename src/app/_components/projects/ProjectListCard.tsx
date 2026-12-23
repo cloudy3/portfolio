@@ -18,9 +18,12 @@ import { cn, formatMonthStamp } from "@/lib/utils";
 export function ProjectListCard({
   project,
   className,
+  eager = false,
 }: {
   project: Project;
   className?: string;
+  /** Skip lazy loading, for cards visible as soon as the page opens. */
+  eager?: boolean;
 }) {
   return (
     <article className={cn("group relative", className)}>
@@ -32,6 +35,7 @@ export function ProjectListCard({
             // screen reader would hear it twice.
             alt=""
             fill
+            loading={eager ? "eager" : "lazy"}
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
             sizes="(max-width: 768px) 100vw, 50vw"
           />

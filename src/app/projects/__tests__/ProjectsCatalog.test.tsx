@@ -16,7 +16,15 @@ vi.mock("next/link", () => ({
 
 vi.mock("next/image", () => ({
   __esModule: true,
-  default: ({ alt }: { alt: string }) => <img alt={alt} />,
+  default: ({
+    src,
+    alt,
+    loading = "lazy",
+  }: {
+    src: string;
+    alt: string;
+    loading?: "lazy" | "eager";
+  }) => <img src={src} alt={alt} loading={loading} />,
 }));
 
 const project = (overrides: Partial<Project> & Pick<Project, "id">): Project =>
@@ -104,5 +112,18 @@ describe("ProjectsCatalog", () => {
       .map((heading) => heading.textContent);
 
     expect(titles.indexOf("Web B")).toBeLessThan(titles.indexOf("Web A"));
+  });
+
+  it("loads the top row of images eagerly and the rest lazily", () => {
+    const withImages = ["a", "b", "c", "d"].map((id) =>
+      project({ id, images: [`/${id}.png`] })
+    );
+    const { container } = render(<ProjectsCatalog projects={withImages} />);
+
+    const loading = [...container.querySelectorAll("img")].map((img) =>
+      img.getAttribute("loading")
+    );
+
+    expect(loading).toEqual(["eager", "eager", "lazy", "lazy"]);
   });
 });

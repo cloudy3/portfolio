@@ -7,6 +7,9 @@ import { filterProjectsByCategory, sortProjectsByFeatured } from "@/lib/projectD
 import { ProjectListCard } from "../_components/projects/ProjectListCard";
 import { cn } from "@/lib/utils";
 
+/** The grid's first row at its widest: the images in view when the page opens. */
+const EAGER_CARDS = 2;
+
 export function ProjectsCatalog({ projects }: { projects: Project[] }) {
   const [category, setCategory] =
     useState<(typeof PROJECT_CATEGORIES)[number]>("all");
@@ -52,8 +55,12 @@ export function ProjectsCatalog({ projects }: { projects: Project[] }) {
         ))}
       </div>
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2">
-        {filtered.map((project) => (
-          <ProjectListCard key={project.id} project={project} />
+        {filtered.map((project, index) => (
+          <ProjectListCard
+            key={project.id}
+            project={project}
+            eager={index < EAGER_CARDS}
+          />
         ))}
       </div>
       {filtered.length === 0 ? (
